@@ -98,21 +98,15 @@ document.addEventListener("keydown", event => {
   }
 });
 
-const ticker = document.querySelector(".ticker-track");
-const tickerGroup = document.createElement("div");
-tickerGroup.className = "ticker-group";
-const styles = ["BLACK & GREY", "FINE LINE", "BLACKWORK", "CUSTOM TATTOO"];
-for (const style of [...styles, ...styles]) {
-  const label = document.createElement("span");
-  label.textContent = style;
-  const separator = new Image(17, 17);
-  separator.src = "assets/mark.svg";
-  separator.alt = "";
-  tickerGroup.append(label, separator);
+const studioPhotos = document.querySelector(".studio-photos");
+const studioCards = Array.from(studioPhotos.querySelectorAll("button"));
+for (const card of studioCards) {
+  card.addEventListener("click", () => {
+    for (const other of studioCards) {
+      other.setAttribute("aria-pressed", String(card === other));
+    }
+  });
 }
-ticker.append(tickerGroup, tickerGroup.cloneNode(true));
-ticker.parentElement.addEventListener("pointerenter", () => ticker.style.animationPlayState = "paused");
-ticker.parentElement.addEventListener("pointerleave", () => ticker.style.animationPlayState = "");
 
 function visibleWorks() {
   return gallery.filter(item => !item.hidden);
@@ -182,6 +176,12 @@ booking.addEventListener("submit", async event => {
 });
 
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
+const motionToggle = document.querySelector(".motion-toggle");
+let motionPaused = false;
+
+function motionEnabled() {
+  return !motion.matches && !motionPaused;
+}
 const reveals = document.querySelectorAll(".reveal");
 const observer = new IntersectionObserver(entries => {
   for (const { target, isIntersecting } of entries) {
@@ -193,15 +193,21 @@ const observer = new IntersectionObserver(entries => {
 }, { threshold: 0.12 });
 
 function updateMotion() {
-  page.classList.toggle("motion", !motion.matches);
+  const enabled = motionEnabled();
+  page.classList.toggle("motion", enabled);
+  motionToggle.hidden = motion.matches;
+  motionToggle.setAttribute("aria-pressed", String(motionPaused));
   for (const element of reveals) {
-    if (!motion.matches && !element.classList.contains("visible")) observer.observe(element);
+    if (enabled && !element.classList.contains("visible")) observer.observe(element);
     else observer.unobserve(element);
   }
 }
 
 const heroImage = document.querySelector(".hero-image");
-const studioImage = document.querySelector(".studio-image");
+const header = document.querySelector(".header");
+const inkSequence = document.querySelector(".ink-sequence");
+const inkStage = document.querySelector(".ink-stage");
+const clamp = value => Math.max(0, Math.min(1, value));
 const sections = navLinks.map(link => document.querySelector(link.hash));
 let scrollFrame;
 
@@ -209,10 +215,22 @@ function updateScroll() {
   scrollFrame = undefined;
   const pageHeight = page.scrollHeight - innerHeight;
   page.style.setProperty("--progress", pageHeight > 0 ? Math.min(1, Math.max(0, scrollY / pageHeight)) : 0);
-  heroImage.style.setProperty("--drift", motion.matches ? "0px" : Math.min(100, scrollY * .19) + "px");
-  const studioTop = studioImage.getBoundingClientRect().top;
-  const reveal = Math.max(8, Math.min(100, (innerHeight - studioTop) / (innerHeight * .60) * 100));
-  studioImage.style.setProperty("--image-reveal", motion.matches ? "100%" : reveal + "%");
+  header.classList.toggle("scrolled", scrollY > 24);
+
+  const enabled = motionEnabled();
+  const heroDrift = enabled ? Math.min(innerHeight * .11, scrollY * .20) : 0;
+  heroImage.style.setProperty("--drift", heroDrift + "px");
+
+  const photosTop = studioPhotos.getBoundingClientRect().top;
+  const fanProgress = clamp((innerHeight - photosTop) / (innerHeight * .54));
+  studioPhotos.style.setProperty("--spread", enabled ? .34 + .66 * fanProgress : 1);
+
+  const sequence = inkSequence.getBoundingClientRect();
+  const advance = Math.max(1, sequence.height - inkStage.offsetHeight);
+  const start = header.offsetHeight;
+  const inkProgress = clamp((start - sequence.top) / advance);
+  inkStage.style.setProperty("--ink-reveal", (enabled ? inkProgress * 114 : 114) + "%");
+
   const marker = innerHeight * .42;
   const atBottom = pageHeight > 0 && scrollY >= pageHeight - 4;
   const activeSection = atBottom ? sections.at(-1) : sections.findLast(section => section.getBoundingClientRect().top <= marker) ?? sections[0];
@@ -227,6 +245,12 @@ function updateScroll() {
 function scheduleScrollUpdate() {
   if (scrollFrame === undefined) scrollFrame = requestAnimationFrame(updateScroll);
 }
+
+motionToggle.addEventListener("click", () => {
+  motionPaused = !motionPaused;
+  updateMotion();
+  scheduleScrollUpdate();
+});
 
 motion.addEventListener("change", () => {
   updateMotion();

@@ -7,6 +7,7 @@
   <meta name="description" content="Mực Đen Tattoo Studio tại Cà Mau. Thiết kế hình xăm theo yêu cầu cho khách tại Cà Mau, Bạc Liêu và các khu vực lân cận.">
   <title>Mực Đen Tattoo Studio | Cà Mau</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/film-hero.webp" as="image">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
@@ -21,8 +22,8 @@
       </a>
       <nav id="navigation" aria-label="Menu">
         <a href="#home" class="active" data-en="Home">Trang chủ</a>
-        <a href="#works" data-en="Portfolio">Tác phẩm</a>
         <a href="#studio" data-en="Studio">Studio</a>
+        <a href="#works" data-en="Portfolio">Tác phẩm</a>
         <a href="#contact" data-en="Contact">Liên hệ</a>
       </nav>
       <div class="utilities">
@@ -38,69 +39,94 @@
 
   <main id="main">
     <section id="home" class="hero">
-      <div class="hero-image"></div>
+      <div class="hero-image" aria-hidden="true"></div>
       <div class="container hero-inner">
         <div class="hero-copy">
-          <div class="eyebrow"><span></span> CÀ MAU <b>／</b> VIỆT NAM</div>
-          <h1><span data-en="EVERY MARK">MỖI NÉT MỰC</span><em data-en="A STORY.">MỘT CÂU CHUYỆN.</em></h1>
-          <p data-en="Custom tattoos in Cà Mau, inspired by your story. Welcoming clients from Bạc Liêu and across southern Vietnam.">Hình xăm thiết kế riêng tại Cà Mau, lấy cảm hứng từ câu chuyện của bạn. Phục vụ khách tại Bạc Liêu và các vùng lân cận.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#contact"><svg><use href="assets/icons.svg#calendar-days"/></svg><span data-en="Book a session">Đặt lịch xăm</span><svg class="end"><use href="assets/icons.svg#arrow-up-right"/></svg></a>
-            <a class="button button-outline" href="#works"><span data-en="Explore the work">Xem tác phẩm</span><svg class="end"><use href="assets/icons.svg#arrow-down"/></svg></a>
-          </div>
+          <div class="eyebrow hero-eyebrow"><span></span> CÀ MAU · VIỆT NAM <span></span></div>
+          <h1 data-en="Stories etched in ink">Khắc chuyện<br> bằng mực</h1>
+          <p data-en="Custom tattoo studio in Cà Mau, welcoming clients from Bạc Liêu and nearby areas.">Studio xăm thiết kế riêng tại Cà Mau, phục vụ khách từ Bạc Liêu và vùng lân cận.</p>
+          <a class="button button-outline hero-book" href="#contact"><svg><use href="assets/icons.svg#calendar-days"/></svg><span data-en="Book a session">Đặt lịch xăm</span><svg><use href="assets/icons.svg#arrow-up-right"/></svg></a>
         </div>
-        <div class="hero-foot">
-          <a href="#works"><span class="scroll-icon"><svg><use href="assets/icons.svg#arrow-down"/></svg></span><span data-en="Scroll to explore">Cuộn để khám phá</span></a>
-          <a href="#contact"><svg><use href="assets/icons.svg#map-pin"/></svg> CÀ MAU, VIỆT NAM</a>
-        </div>
-      </div>
-    </section>
-
-    <div class="ticker" aria-label="Black and Grey · Fine Line · Blackwork · Custom Tattoo">
-      <div class="ticker-track" aria-hidden="true"></div>
-    </div>
-
-    <section id="works" class="section works container">
-      <div class="section-top reveal">
-        <div>
-          <div class="eyebrow"><span></span><span data-en="THE PORTFOLIO">BỘ SƯU TẬP</span></div>
-          <h2 data-en="SELECTED WORK">TÁC PHẨM</h2>
-        </div>
-        <div class="filters" role="group" aria-label="Phong cách / Styles">
-          <button type="button" data-filter="all" aria-pressed="true" data-en="All">Tất cả</button>
-          <button type="button" data-filter="grey" aria-pressed="false">Black &amp; Grey</button>
-          <button type="button" data-filter="fine" aria-pressed="false">Fine Line</button>
-          <button type="button" data-filter="black" aria-pressed="false">Blackwork</button>
-        </div>
-      </div>
-      <div class="gallery">
-        <button class="work reveal" type="button" data-work="grey">
-          <img src="assets/work-grey.webp" alt="" loading="lazy">
-          <span class="work-details"><span><small>BLACK &amp; GREY</small><strong data-en="Eastern dragon">Rồng Á Đông</strong></span><span class="work-open"><svg><use href="assets/icons.svg#arrow-up-right"/></svg></span></span>
-        </button>
-        <button class="work reveal" type="button" data-work="fine">
-          <img src="assets/work-fine.webp" alt="" loading="lazy">
-          <span class="work-details"><span><small>FINE LINE</small><strong data-en="Wild botanicals">Hoa dại</strong></span><span class="work-open"><svg><use href="assets/icons.svg#arrow-up-right"/></svg></span></span>
-        </button>
-        <button class="work reveal" type="button" data-work="black">
-          <img src="assets/work-black.webp" alt="" loading="lazy">
-          <span class="work-details"><span><small>BLACKWORK</small><strong data-en="Night bloom">Hoa trong đêm</strong></span><span class="work-open"><svg><use href="assets/icons.svg#arrow-up-right"/></svg></span></span>
+        <a class="hero-scroll" href="#studio">
+          <span data-en="Scroll to explore">Cuộn để khám phá</span>
+          <span class="scroll-icon"><svg><use href="assets/icons.svg#arrow-down"/></svg></span>
+        </a>
+        <button type="button" class="icon-button motion-toggle" aria-pressed="false" aria-label="Tạm dừng chuyển động" data-en-label="Pause motion">
+          <svg class="pause-glyph" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></svg>
+          <svg class="play-glyph" viewBox="0 0 24 24"><path d="m9 5 10 7-10 7Z"/></svg>
         </button>
       </div>
-      <p class="image-note" data-en="Illustrative imagery for the three tattoo styles.">Hình ảnh minh họa cho ba phong cách xăm.</p>
     </section>
 
     <section id="studio" class="section studio">
-      <div class="container studio-grid">
-        <div class="studio-image reveal" role="img" aria-label="Hình minh họa không gian studio" data-en-label="Illustration of a tattoo studio"></div>
-        <div class="studio-copy reveal">
-          <div class="eyebrow"><span></span> STUDIO <b>／</b> CÀ MAU</div>
-          <h2 data-en="YOUR IDEA. YOUR INK.">Ý TƯỞNG CỦA BẠN.<br>DẤU ẤN CỦA BẠN.</h2>
-          <p data-en="Bring a sketch, a memory, or just an idea. Together we’ll choose a style, size, and placement that feel right for you.">Hãy mang theo bản phác thảo, một kỷ niệm hay đơn giản chỉ là một ý tưởng. Cùng nhau, chúng ta sẽ chọn phong cách, kích thước và vị trí phù hợp với bạn.</p>
-          <div class="studio-feature"><svg><use href="assets/icons.svg#sparkles"/></svg><span data-en="Custom design consultations">Tư vấn thiết kế riêng</span></div>
-          <div class="studio-feature"><svg><use href="assets/icons.svg#map-pin"/></svg><span data-en="Based in Cà Mau · Serving Bạc Liêu and nearby areas">Studio tại Cà Mau · Phục vụ Bạc Liêu và vùng lân cận</span></div>
-          <a class="text-link" href="#contact"><span data-en="Plan your tattoo">Lên ý tưởng hình xăm</span><svg><use href="assets/icons.svg#arrow-up-right"/></svg></a>
+      <div class="container studio-content">
+        <div class="studio-heading reveal">
+          <div class="eyebrow hero-eyebrow"><span></span> STUDIO · CÀ MAU <span></span></div>
+          <h2 data-en="Inside the studio">Bên trong studio</h2>
+          <p data-en="From a first sketch to the last line, the design starts with your story.">Từ bản phác thảo đầu tiên đến nét mực cuối cùng, thiết kế bắt đầu từ câu chuyện của bạn.</p>
         </div>
+        <div class="studio-photos" role="group" aria-label="Hình ảnh minh họa studio" data-en-label="Illustrative studio photos">
+          <button class="studio-photo" type="button" aria-pressed="false">
+            <img src="assets/studio-process.webp" alt="" width="512" height="1024" loading="lazy">
+            <span data-en="At work">Từng nét mực</span>
+          </button>
+          <button class="studio-photo" type="button" aria-pressed="true">
+            <img src="assets/studio-space.webp" alt="" width="512" height="1024" loading="lazy">
+            <span data-en="The studio">Không gian studio</span>
+          </button>
+          <button class="studio-photo" type="button" aria-pressed="false">
+            <img src="assets/studio-tools.webp" alt="" width="512" height="1024" loading="lazy">
+            <span data-en="Tools of the trade">Dụng cụ xăm</span>
+          </button>
+        </div>
+        <a class="text-link studio-link" href="#works"><span data-en="Explore the portfolio">Khám phá tác phẩm</span><svg><use href="assets/icons.svg#arrow-down"/></svg></a>
+      </div>
+    </section>
+
+    <section id="works" class="portfolio">
+      <div class="ink-sequence">
+        <div class="ink-stage">
+          <div class="ink-visual" role="img" aria-label="Hình minh họa thiết kế rồng Á Đông trên cánh tay" data-en-label="Illustration of an Eastern dragon tattoo on a forearm">
+            <div class="ink-base"></div>
+            <div class="ink-detail"></div>
+          </div>
+          <div class="container ink-content">
+            <div>
+              <div class="eyebrow"><span></span><span data-en="PORTFOLIO · BLACK &amp; GREY">TÁC PHẨM · BLACK &amp; GREY</span></div>
+              <h2 data-en="Ink comes to life">Khi mực sống dậy</h2>
+            </div>
+            <a class="ink-gallery-link button button-outline" href="#gallery"><span data-en="View the gallery">Xem bộ sưu tập</span><svg><use href="assets/icons.svg#arrow-down"/></svg></a>
+          </div>
+        </div>
+      </div>
+    <div id="gallery" class="section works container">
+        <div class="section-top reveal">
+          <div>
+            <div class="eyebrow"><span></span><span data-en="THE PORTFOLIO">BỘ SƯU TẬP</span></div>
+            <h2 data-en="SELECTED WORK">TÁC PHẨM</h2>
+          </div>
+          <div class="filters" role="group" aria-label="Phong cách / Styles">
+            <button type="button" data-filter="all" aria-pressed="true" data-en="All">Tất cả</button>
+            <button type="button" data-filter="grey" aria-pressed="false">Black &amp; Grey</button>
+            <button type="button" data-filter="fine" aria-pressed="false">Fine Line</button>
+            <button type="button" data-filter="black" aria-pressed="false">Blackwork</button>
+          </div>
+        </div>
+        <div class="gallery">
+          <button class="work reveal" type="button" data-work="grey">
+            <img src="assets/work-grey.webp" alt="" loading="lazy">
+            <span class="work-details"><span><small>BLACK &amp; GREY</small><strong data-en="Eastern dragon">Rồng Á Đông</strong></span><span class="work-open"><svg><use href="assets/icons.svg#arrow-up-right"/></svg></span></span>
+          </button>
+          <button class="work reveal" type="button" data-work="fine">
+            <img src="assets/work-fine.webp" alt="" loading="lazy">
+            <span class="work-details"><span><small>FINE LINE</small><strong data-en="Wild botanicals">Hoa dại</strong></span><span class="work-open"><svg><use href="assets/icons.svg#arrow-up-right"/></svg></span></span>
+          </button>
+          <button class="work reveal" type="button" data-work="black">
+            <img src="assets/work-black.webp" alt="" loading="lazy">
+            <span class="work-details"><span><small>BLACKWORK</small><strong data-en="Night bloom">Hoa trong đêm</strong></span><span class="work-open"><svg><use href="assets/icons.svg#arrow-up-right"/></svg></span></span>
+          </button>
+        </div>
+        <p class="image-note" data-en="Illustrative imagery for the three tattoo styles.">Hình ảnh minh họa cho ba phong cách xăm.</p>
       </div>
     </section>
 
